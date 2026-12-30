@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach the Martian — one Earth lesson, one exchange student</title>
+<meta name="description" content="Teach a Martian exchange student one Earth thing — a knot, a card game, a custom — then watch them try it, grade the attempt, and get a report card. Sign in with Pollinations and pay from your own balance; quest credit works.">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">🛸</span>
+    <span class="brand-name">Teach the Martian</span>
+  </div>
+  <polli-connect budget="1" expiry="7" models="openai/gpt-5.4-nano"></polli-connect>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>One Earth lesson.<br>One very literal pupil.</h1>
+    <p class="lede">
+      Zorp is a Martian exchange student. Everything on Earth is new:
+      queues, sarcasm, birthday candles, why nobody eats the garnish.
+      Teach Zorp one thing you know — then watch them try it on a situation
+      you did not prepare them for, and grade the attempt yourself.
+    </p>
+    <p class="billing">
+      Sign in with Pollinations and each lesson is billed to your own balance
+      (quest credit works; a full lesson costs a fraction of a cent).
+      Nothing you type is stored anywhere.
+    </p>
+    <ol class="steps" aria-label="How a lesson runs">
+      <li><strong>1 · Teach</strong> — explain it your way</li>
+      <li><strong>2 · Questions</strong> — Zorp restates it, wrong in one place</li>
+      <li><strong>3 · The attempt</strong> — a new situation, no help</li>
+      <li><strong>4 · Report card</strong> — you grade, Zorp graduates (or not)</li>
+    </ol>
+  </section>
+
+  <section class="panel" id="teach-panel" aria-labelledby="teach-heading">
+    <h2 id="teach-heading">Your lesson</h2>
+    <div class="chips" id="chips" aria-label="Example lessons"></div>
+    <label for="topic">What are you teaching?</label>
+    <input id="topic" type="text" maxlength="80"
+      placeholder="e.g. how to tell when someone is being sarcastic">
+    <div class="row between">
+      <span class="hint" id="topic-count">0 / 80</span>
+    </div>
+    <label for="lesson">Teach it like Zorp has never seen Earth</label>
+    <textarea id="lesson" rows="5" maxlength="700"
+      placeholder="Explain the rule, the exceptions, and the part everyone gets wrong…"></textarea>
+    <div class="row between">
+      <span class="hint" id="lesson-count">0 / 700</span>
+      <span class="hint" id="connect-hint">Connect your Pollinations account (top right) to start a live lesson.</span>
+    </div>
+    <div class="row actions">
+      <button id="start" class="primary" type="button">Start the lesson</button>
+      <button id="sample" class="ghost" type="button">Play the sample lesson</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel hidden" id="stage-panel" aria-labelledby="stage-heading">
+    <h2 id="stage-heading">In the classroom</h2>
+    <div id="log" class="log"></div>
+
+    <div id="answer-box" class="hidden">
+      <label for="answer" id="answer-label">Answer Zorp</label>
+      <textarea id="answer" rows="3" maxlength="500"
+        placeholder="Correct the misunderstanding, answer the questions…"></textarea>
+      <div class="row between">
+        <span class="hint" id="answer-count">0 / 500</span>
+      </div>
+      <div class="row actions">
+        <button id="answer-send" class="primary" type="button">Send to Zorp</button>
+      </div>
+    </div>
+
+    <div id="grade-box" class="hidden">
+      <p class="grade-label">Grade the attempt, teacher:</p>
+      <div class="row actions" role="group" aria-label="Grade Zorp's attempt">
+        <button class="grade" type="button" data-grade="got-it">✅ Got it</button>
+        <button class="grade" type="button" data-grade="almost">🟡 Almost</button>
+        <button class="grade" type="button" data-grade="way-off">🛸 Way off</button>
+      </div>
+      <label for="grade-note">A note for the report card <span class="optional">(optional)</span></label>
+      <input id="grade-note" type="text" maxlength="200"
+        placeholder="e.g. brave, but the garnish is still not food">
+    </div>
+
+    <div id="report" class="report hidden" aria-live="polite"></div>
+
+    <div class="row actions hidden" id="end-actions">
+      <button id="copy" class="ghost" type="button">Copy lesson transcript</button>
+      <button id="again" class="ghost" type="button">Teach something else</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="https://pollinations.ai/?ref=badge">
+    <img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" height="28">
+  </a>
+  <p>Zorp is fictional. Your teaching is billed to your own Pollinations balance; quest credit works.</p>
+</footer>
+</body>
+</html>
